@@ -42,7 +42,7 @@ export default function AddToCart({ p, label = "Add to stash", className = "btn"
 
   const onClick = () => {
     const cart = document.querySelector<HTMLElement>(".cart-btn");
-    add({ handle: p.handle, name: p.name, price: p.price, image: p.photo.src, pos: p.photo.pos, protein: proteinPerPouch(p) }, false);
+    add({ handle: p.handle, variantId: p.variantId, name: p.name, price: p.price, image: p.photo.src, pos: p.photo.pos, protein: proteinPerPouch(p) }, false);
     if (!cart || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setOpen(true); return; }
 
     const a = btn.current!.getBoundingClientRect(), b = cart.getBoundingClientRect();

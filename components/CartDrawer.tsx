@@ -69,7 +69,7 @@ function StashMakes({ lines }: { lines: CartLine[] }) {
 }
 
 export default function CartDrawer() {
-  const { open, setOpen, lines, setQty, total, protein } = useCart();
+  const { open, setOpen, lines, setQty, total, protein, checkoutUrl } = useCart();
   return (
     <>
       <div className={`scrim ${open ? "on" : ""}`} onClick={() => setOpen(false)} />
@@ -111,7 +111,11 @@ export default function CartDrawer() {
             </div>
           )}
           <div className="row"><span>Total</span><b>{formatPrice(total)}</b></div>
-          <button className="btn" disabled={lines.length === 0} onClick={() => alert("Checkout connects to Shopify in the final step.")}>
+          <button
+            className="btn"
+            disabled={lines.length === 0 || !checkoutUrl}
+            onClick={() => { if (checkoutUrl) window.location.href = checkoutUrl; }}
+          >
             Checkout · {protein}g protein
           </button>
         </div>
