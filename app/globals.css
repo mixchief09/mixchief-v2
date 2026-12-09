@@ -210,19 +210,11 @@ button{font:inherit;cursor:pointer;color:inherit}
 .soda{position:relative;height:calc(100vh - 70px);min-height:560px;overflow:hidden;color:var(--cream);touch-action:pan-y;user-select:none}
 .soda-bgs{position:absolute;inset:0;overflow:hidden}
 .soda-bgs-track{display:flex;height:100%}.soda-bgs-track>div{flex:1;height:100%}
-.soda-word{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.85;white-space:nowrap;color:#fff;letter-spacing:-.01em;pointer-events:none}
+.soda-word{position:absolute;left:50%;top:26%;transform:translate(-50%,-50%);margin:0;font-family:var(--head);font-weight:400;text-transform:uppercase;line-height:.85;white-space:nowrap;color:#fff;letter-spacing:-.01em;pointer-events:none}
 .soda-pouches{position:absolute;inset:0;overflow:hidden;z-index:3;pointer-events:none}
 .soda-pouches-track{display:flex;height:100%}
-.soda-pouches-track img{flex:1 1 0;min-width:0;height:min(62vh,620px);width:auto;object-fit:contain;align-self:center;margin-top:-6vh;filter:drop-shadow(0 30px 28px rgba(40,8,0,.32))}
-.soda-shadow{display:none;position:absolute;left:50%;top:calc(43% + min(27vh,280px));width:min(30vh,300px);height:28px;transform:translate(-50%,-30%);background:radial-gradient(closest-side,rgba(0,0,0,.38),transparent);z-index:2;pointer-events:none}
-.soda-group{position:absolute;inset:0;z-index:4;pointer-events:none}
-.soda-item{position:absolute}
-.soda-item img{width:100%;height:auto;filter:drop-shadow(0 24px 22px rgba(30,8,0,.35))}
-.soda-item.it1{left:3vw;bottom:9vh;width:clamp(150px,20vw,310px)}
-.soda-item.it2{left:19vw;top:7vh;width:clamp(110px,14vw,230px)}
-.soda-item.it3{right:19vw;top:9vh;width:clamp(100px,13vw,210px)}
-.soda-item.it4{right:3vw;bottom:10vh;width:clamp(150px,20vw,310px)}
-.soda-btn{position:absolute;top:47%;transform:translateY(-50%);z-index:6;width:76px;height:76px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;animation:soda-wave 4s linear infinite;transition:color .4s}
+.soda-pouches-track img{flex:1 1 0;min-width:0;height:min(44vh,440px);width:auto;object-fit:contain;align-self:center;margin-top:22vh;filter:drop-shadow(0 30px 28px rgba(40,8,0,.32))}
+.soda-btn{position:absolute;top:66%;transform:translateY(-50%);z-index:6;width:76px;height:76px;border-radius:50%;border:0;background:#fff;display:grid;place-items:center;animation:soda-wave 4s linear infinite;transition:color .4s}
 .soda-btn.prev{left:28px}.soda-btn.next{right:28px}
 @keyframes soda-wave{0%{box-shadow:0 0 0 0 var(--wave),0 0 0 0 var(--wave)}40%{box-shadow:0 0 0 46px rgba(255,255,255,0),0 0 0 0 var(--wave)}80%{box-shadow:0 0 0 46px rgba(255,255,255,0),0 0 0 28px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 0 0 28px rgba(255,255,255,0)}}
 .soda-ui{position:absolute;left:0;right:0;bottom:3.2vh;z-index:6;display:flex;flex-direction:column;align-items:center;gap:12px}

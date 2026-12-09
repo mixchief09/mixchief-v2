@@ -5,15 +5,14 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { formatPrice, type Product } from "@/lib/products";
 import AddToCart from "./AddToCart";
 
-type Slide = { handle: string; word: string; tag: string; bg: string; pouch: string; items: string[] };
+type Slide = { handle: string; word: string; tag: string; bg: string; pouch: string };
 
 // Soda-slider opening: the pouch stays put while its label slides through it,
-// a giant flavour word sits behind, the page recolours, and real ingredients
-// drop in from above and hover.
+// a giant flavour word sits behind it, and the page recolours.
 export const SLIDES: Slide[] = [
-  { handle: "tandoori", word: "Tandoori", tag: "Smoky", bg: "#B5372B", pouch: "/v3/tandoori-hero.webp", items: ["/v3/g-paneer.webp", "/v3/r-coriander.webp", "/v3/r-greenchilli.webp", "/v3/r-lemon.webp"] },
-  { handle: "peri-peri", word: "Peri Peri", tag: "Fiery", bg: "#E0662F", pouch: "/v3/peri-hero.webp", items: ["/v3/g-potatoes.webp", "/v3/r-halfchilli.webp", "/v3/r-redchilli.webp", "/v3/r-garlic.webp"] },
-  { handle: "cheese", word: "Cheese", tag: "Cheesy", bg: "#E3A328", pouch: "/v3/cheese-hero.webp", items: ["/v3/g-cheese.webp", "/v3/r-cherrytomato.webp", "/v3/g-noodles.webp", "/v3/r-egg.webp"] },
+  { handle: "tandoori", word: "Tandoori", tag: "Smoky", bg: "#B5372B", pouch: "/v3/tandoori-hero.webp" },
+  { handle: "peri-peri", word: "Peri Peri", tag: "Fiery", bg: "#E0662F", pouch: "/v3/peri-hero.webp" },
+  { handle: "cheese", word: "Cheese", tag: "Cheesy", bg: "#E3A328", pouch: "/v3/cheese-hero.webp" },
 ];
 
 export default function SodaHero({ products }: { products: Product[] }) {
@@ -26,15 +25,9 @@ export default function SodaHero({ products }: { products: Product[] }) {
 
   const { contextSafe } = useGSAP(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // hover: every ingredient drifts on its own slow loop
-    gsap.utils.toArray<HTMLElement>(".soda-item img").forEach((img) => {
-      gsap.to(img, { x: "random(-18, 18)", y: "random(-22, 22)", rotation: "random(-7, 7)", duration: "random(2.2, 3.4)", ease: "sine.inOut", yoyo: true, repeat: -1, repeatRefresh: true });
-    });
-    gsap.set(".soda-group", { autoAlpha: (n: number) => (n === 0 ? 1 : 0) });
     const intro = gsap.timeline({ paused: true })
       .from(".soda-word", { yPercent: 30, opacity: 0, duration: 1, ease: "expo.out" })
       .from(".soda-pouches", { y: "60vh", rotation: -6, duration: 1.2, ease: "expo.out" }, 0.1)
-      .from(".soda-group:first-child .soda-item", { y: "-110vh", duration: 1.1, stagger: 0.08, ease: "back.out(1.1)" }, 0.35)
       .from(".soda-ui > *", { y: 30, opacity: 0, stagger: 0.08, duration: 0.7, ease: "power3.out" }, 0.7);
     if (reduce) intro.progress(1);
     const w = window as unknown as { __mcReady?: boolean };
@@ -56,7 +49,6 @@ export default function SodaHero({ products }: { products: Product[] }) {
     busy.current = true;
     const from = idx.current, dir = n > from ? 1 : -1;
     idx.current = n;
-    const groups = gsap.utils.toArray<HTMLElement>(".soda-group", root.current);
     const tl = gsap.timeline({ onComplete: () => { busy.current = false; } });
     // background + label strip slide together, like the can label sliding round
     tl.to(".soda-bgs-track", { xPercent: (-100 / SLIDES.length) * n, duration: 0.9, ease: "power3.inOut" }, 0)
@@ -66,13 +58,7 @@ export default function SodaHero({ products }: { products: Product[] }) {
       .set(`.soda-pouches-track img:nth-child(${from + 1})`, { rotation: 0, scale: 1 }, 0.95)
       .to(".soda-word", { yPercent: -18, opacity: 0, duration: 0.3, ease: "power2.in" }, 0)
       .add(() => setI(n), 0.3)
-      .fromTo(".soda-word", { yPercent: 22, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "expo.out", immediateRender: false }, 0.32)
-      // old ingredients fall away, new ones drop in from above
-      .to(groups[from].querySelectorAll(".soda-item"), { y: "110vh", duration: 0.55, stagger: 0.04, ease: "power2.in" }, 0)
-      .set(groups[from], { autoAlpha: 0 }, 0.6)
-      .set(groups[from].querySelectorAll(".soda-item"), { y: 0 }, 0.61)
-      .set(groups[n], { autoAlpha: 1 }, 0.35)
-      .fromTo(groups[n].querySelectorAll(".soda-item"), { y: "-110vh" }, { y: 0, duration: 0.95, stagger: 0.07, ease: "back.out(1.1)" }, 0.38);
+      .fromTo(".soda-word", { yPercent: 22, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6, ease: "expo.out", immediateRender: false }, 0.32);
   });
 
   const user = (n: number) => { lastTouch.current = performance.now(); go((n + SLIDES.length) % SLIDES.length); };
@@ -90,24 +76,12 @@ export default function SodaHero({ products }: { products: Product[] }) {
 
       <h1 className="soda-word" style={{ fontSize: `min(30vw, ${150 / s.word.length}vw, 60vh)` }}>{s.word}</h1>
 
-      {SLIDES.map((x, n) => (
-        <div className="soda-group" key={x.handle} aria-hidden={n !== i}>
-          {x.items.map((src, k) => (
-            <div className={`soda-item it${k + 1}`} key={src}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={src} alt="" draggable={false} />
-            </div>
-          ))}
-        </div>
-      ))}
-
       <div className="soda-pouches" aria-label={`MixChief ${s.word} pouch`}>
         <div className="soda-pouches-track" style={{ width: `${SLIDES.length * 100}%` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {SLIDES.map((x) => <img key={x.handle} src={x.pouch} alt="" draggable={false} />)}
         </div>
       </div>
-      <i className="soda-shadow" />
 
       <button className="soda-btn prev" onClick={() => user(idx.current - 1)} aria-label="Previous flavour" style={{ color: s.bg }}>
         <svg viewBox="0 0 24 24" width="30" height="30"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
