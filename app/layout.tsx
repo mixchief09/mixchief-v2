@@ -5,6 +5,7 @@ import Header from "@/components/Header";
 import CartDrawer from "@/components/CartDrawer";
 import Footer from "@/components/Footer";
 import MotionRoot from "@/components/MotionRoot";
+import TapeGate from "@/components/TapeGate";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description: "Sprinkle-on savory protein powder made with pea protein isolate. 8g protein per 10g serving. No shakes, no new habits.",
 };
 
-const gateScript = `window.__mcReady=true`;
+const gateScript = `try{var q=location.search.indexOf('tape')>-1;if(sessionStorage.getItem('mc-gate')==='1'&&!q){document.documentElement.classList.add('mc-seen')}else{document.documentElement.classList.add('mc-lock')}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
           <CartDrawer />
           <MotionRoot />
+          <TapeGate />
         </CartProvider>
       </body>
     </html>
