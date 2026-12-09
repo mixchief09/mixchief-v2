@@ -11,9 +11,26 @@ const SEG = 10; // timeline units per recipe
 /** One long pinned reel. For each recipe: ingredients on the left, the pouch on
  *  the right; scroll and they drift together, dissolve, and the finished dish
  *  opens out of the centre with its name. Then the next recipe slides in. */
+type LenisLike = { scrollTo: (target: number, opts?: Record<string, unknown>) => void };
+
 export default function RecipeReel({ products }: { products: Product[] }) {
   const root = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
+  const tlRef = useRef<gsap.core.Timeline | null>(null);
+
+  /** Scrolls straight to a recipe's settled (post-reveal) point, so the up/down
+   *  buttons give a steady step instead of fighting scroll-scrub speed. */
+  const goTo = (i: number) => {
+    const tl = tlRef.current;
+    const st = tl?.scrollTrigger;
+    if (!tl || !st) return;
+    const target = gsap.utils.clamp(0, RECIPES.length - 1, i);
+    const progress = gsap.utils.clamp(0, 1, (target * SEG + 7) / tl.duration());
+    const y = st.start + (st.end - st.start) * progress;
+    const lenis = (window as unknown as { __lenis?: LenisLike }).__lenis;
+    if (lenis) lenis.scrollTo(y, { duration: 1.1 });
+    else window.scrollTo({ top: y, behavior: "smooth" });
+  };
 
   useGSAP(() => {
     const reel = root.current!;
@@ -72,11 +89,20 @@ export default function RecipeReel({ products }: { products: Product[] }) {
         tl.to({}, { duration: 1.5 });
       }
     });
+    tlRef.current = tl;
   }, { scope: root });
 
   return (
     <section className="rc" ref={root} id="recipes">
-      <ol className="rc-dots" aria-hidden>{RECIPES.map((r, i) => <li key={r.name} className={i === active ? "on" : ""} />)}</ol>
+      <div className="rc-nav">
+        <button type="button" className="rc-nav-btn" aria-label="Previous recipe" disabled={active <= 0} onClick={() => goTo(active - 1)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="18 15 12 9 6 15" /></svg>
+        </button>
+        <ol className="rc-dots" aria-hidden>{RECIPES.map((r, i) => <li key={r.name} className={i === active ? "on" : ""} />)}</ol>
+        <button type="button" className="rc-nav-btn" aria-label="Next recipe" disabled={active >= RECIPES.length - 1} onClick={() => goTo(active + 1)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+        </button>
+      </div>
       {RECIPES.map((r, i) => {
         const p = products.find((x) => x.handle === r.handle)!;
         return (
