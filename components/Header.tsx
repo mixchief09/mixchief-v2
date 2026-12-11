@@ -8,7 +8,8 @@ export default function Header() {
   return (
     <header className="site-header">
       <Link href="/" className="brand" aria-label="MixChief home">
-        <span className="brand-crop"><Image src="/img/logo.jpg" alt="MixChief" width={200} height={200} priority /></span>
+        <span className="brand-crop"><Image src="/img/logo.jpg" alt="MixChief mascot, The Chief" width={200} height={200} priority /></span>
+        <span className="brand-word">MixChief</span>
       </Link>
       <nav>
         <Link href="/shop">Shop</Link>

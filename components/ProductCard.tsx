@@ -12,7 +12,10 @@ export default function ProductCard({ p }: { p: Product }) {
       </Link>
       <div className="pcard-body">
         <div><h3>{p.name}</h3><p>{p.tagline}</p></div>
-        <div className="pcard-buy"><b>{formatPrice(p.price)}</b><AddToCart p={p} label="Add" className="btn sm" /></div>
+        <div className="pcard-buy">
+          <span className="pcard-price">{p.compareAtPrice && <s className="was">{formatPrice(p.compareAtPrice)}</s>}<b>{formatPrice(p.price)}</b></span>
+          <AddToCart p={p} label="Add" className="btn sm" />
+        </div>
       </div>
     </article>
   );

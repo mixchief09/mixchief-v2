@@ -4,7 +4,7 @@ import RecipeReel from "@/components/RecipeReel";
 import Marquee from "@/components/Marquee";
 import ProductCard from "@/components/ProductCard";
 
-const ticker = ["8g protein per 10g serving", "Pea protein isolate", "Eggs", "Fries", "Maggi", "Dips", "Paneer", "Toast", "Dal"];
+const ticker = ["9g protein per standee pouch", "Pea protein isolate", "Eggs", "Fries", "Maggi", "Dips", "Paneer", "Toast", "Dal"];
 
 export default async function Home() {
   const products = await getProducts();
@@ -15,7 +15,7 @@ export default async function Home() {
       <section className="rc-intro wrap" data-reveal>
         <p className="eyebrow">Seven ways to sneak it in</p>
         <h2 className="xl">Same khana.<br /><em>Stronger.</em></h2>
-        <p className="lead">Your ingredients on the left. One spoon of MixChief on the right. Scroll, and watch them become dinner.</p>
+        <p className="lead">Your ingredients on the left. One pouch from The Chief on the right. Scroll, and watch them become dinner.</p>
       </section>
       <RecipeReel products={products} />
       <section className="wrap shop-teaser" id="shop">

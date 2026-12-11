@@ -14,7 +14,7 @@ const dm = DM_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable
 
 export const metadata: Metadata = {
   title: "MixChief | Savory protein powder. Caught adding protein again.",
-  description: "Sprinkle-on savory protein powder made with pea protein isolate. 8g protein per 10g serving. No shakes, no new habits.",
+  description: "Sprinkle-on savory protein powder made with pea protein isolate. 9g protein per 25g standee pouch. No shakes, no new habits.",
 };
 
 const gateScript = `try{var q=location.search.indexOf('tape')>-1;if(sessionStorage.getItem('mc-gate')==='1'&&!q){document.documentElement.classList.add('mc-seen')}else{document.documentElement.classList.add('mc-lock')}}catch(e){}`;

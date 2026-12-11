@@ -91,7 +91,7 @@ export default function SodaHero({ products }: { products: Product[] }) {
       </button>
 
       <div className="soda-ui">
-        <p className="soda-tag">{s.tag} savory protein powder · 8g per 10g</p>
+        <p className="soda-tag">{s.tag} savory protein powder · 9g per pouch</p>
         <div className="row">
           <AddToCart p={p} label={`Add ${p.name} · ${formatPrice(p.price)}`} className="btn cream" />
           <Link href={`/shop/${p.handle}`} className="btn line-btn">Details</Link>

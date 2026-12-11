@@ -28,8 +28,10 @@ button{font:inherit;cursor:pointer;color:inherit}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:35;display:flex;align-items:center;justify-content:space-between;padding:10px 28px;background:var(--red);color:var(--cream)}
-.brand-crop{display:block;width:140px;height:50px;overflow:hidden;position:relative;border-radius:10px;background:var(--cream)}
-.brand-crop img{position:absolute;width:190px;height:190px;max-width:none;top:-112px;left:-25px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-crop{display:block;width:58px;height:58px;overflow:hidden;position:relative;border-radius:12px;background:var(--cream);flex:none}
+.brand-crop img{position:static;width:100%;height:100%;object-fit:contain}
+.brand-word{font-family:var(--head);text-transform:uppercase;letter-spacing:.03em;font-size:1.5rem;line-height:1}
 .site-header nav{display:flex;gap:32px;font-family:var(--head);text-transform:uppercase;letter-spacing:.04em;font-size:1.15rem}
 .site-header nav a{opacity:.92}.site-header nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:6px}
 .cart-btn{background:var(--cream);color:var(--red-deep);border:0;border-radius:999px;padding:9px 20px;font-family:var(--head);text-transform:uppercase;letter-spacing:.05em;font-size:1.05rem;box-shadow:0 4px 0 rgba(0,0,0,.28)}
@@ -132,6 +134,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .pcard-body h3{font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:2rem;line-height:1}
 .pcard-body p{opacity:.75;font-size:.95rem;margin-top:4px}
 .pcard-buy{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:1.2rem}
+.pcard-price{display:flex;align-items:baseline;gap:8px}
 .page-head{background:var(--red);color:var(--cream);padding:80px 0 110px}
 .page-head .xl{font-size:clamp(3.4rem,9vw,8.4rem)}
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
@@ -153,7 +156,8 @@ button{font:inherit;cursor:pointer;color:inherit}
 .facts th{font-family:var(--head);text-transform:uppercase;text-align:left;padding:12px 18px;background:var(--ink);color:var(--cream);letter-spacing:.05em;font-weight:400}
 .facts td{padding:11px 18px;border-top:1px solid rgba(27,15,11,.14)}
 .facts td+td{text-align:right;font-weight:700}
-.price{font-size:1.25rem;margin:18px 0}
+.price{font-size:1.25rem;margin:18px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.was{opacity:.55;font-size:.9em;font-weight:700}
 .pdp-info h3.xl{margin:8px 0 12px}
 
 /* ---------- footer ---------- */
@@ -198,7 +202,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .fcard-photo{aspect-ratio:4/3;order:-1}
 .proof-grid{gap:40px}.proof{padding:80px 0}
 .site-header{padding:10px 16px}.site-header nav{gap:16px;font-size:1rem}.site-header nav a:nth-child(n+4){display:none}
-.brand-crop{width:104px;height:38px}.brand-crop img{width:140px;height:140px;top:-83px;left:-18px}
+.brand{gap:8px}.brand-crop{width:46px;height:46px}.brand-word{font-size:1.15rem}
 .foot-grid{grid-template-columns:1fr}
 .statement{padding:80px 0 60px}
 .srow em{display:none}

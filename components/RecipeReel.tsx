@@ -45,7 +45,7 @@ export default function RecipeReel({ products }: { products: Product[] }) {
     const tl = gsap.timeline({
       defaults: { ease: "power2.inOut" },
       scrollTrigger: {
-        trigger: reel, start: "top top", end: `+=${RECIPES.length * 130}%`, pin: true, scrub: 1.3, invalidateOnRefresh: true,
+        trigger: reel, start: "top top", end: `+=${RECIPES.length * 200}%`, pin: true, scrub: 1, invalidateOnRefresh: true,
         onUpdate: (self) => setActive(Math.min(RECIPES.length - 1, Math.floor(self.progress * (RECIPES.length - 0.15)))),
       },
     });
@@ -122,7 +122,7 @@ export default function RecipeReel({ products }: { products: Product[] }) {
               <figure>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={r.pouch} alt={`MixChief ${r.flavour}`} draggable={false} />
-                <figcaption>1 serving MixChief {r.flavour}<small>+{MIX_SERVING_PROTEIN}g protein</small></figcaption>
+                <figcaption>1 pouch MixChief {r.flavour}<small>+{MIX_SERVING_PROTEIN}g protein</small></figcaption>
               </figure>
             </div>
             <div className="rc-dish">

@@ -7,15 +7,15 @@ import { formatPrice } from "@/lib/products";
 import { MIX_SERVING_PROTEIN, signatureRecipe, withMix } from "@/lib/recipes";
 import type { CartLine } from "@/lib/cart";
 
-const GOAL = 240; // a month of one 8g spoon a day
+const GOAL = 270; // a month of one 9g pouch a day
 const TICKS = [
-  { g: 56, label: "1 week" },
-  { g: 112, label: "2 weeks" },
-  { g: 240, label: "1 month" },
+  { g: 63, label: "1 week" },
+  { g: 126, label: "2 weeks" },
+  { g: 270, label: "1 month" },
 ];
 
 /** The stash: a running protein total that counts up as you add pouches,
- *  a bar toward a month of +8g a day, and what that protein looks like in food. */
+ *  a bar toward a month of +9g a day, and what that protein looks like in food. */
 function ProteinMeter({ protein }: { protein: number }) {
   const num = useRef<HTMLSpanElement>(null);
   const shown = useRef({ v: protein });
@@ -23,7 +23,7 @@ function ProteinMeter({ protein }: { protein: number }) {
     gsap.to(shown.current, { v: protein, duration: 0.9, ease: "power3.out", onUpdate: () => { if (num.current) num.current.textContent = String(Math.round(shown.current.v)); } });
   }, [protein]);
   const pct = Math.min(100, (protein / GOAL) * 100);
-  const days = Math.floor(protein / 8);
+  const days = Math.floor(protein / MIX_SERVING_PROTEIN);
   const eggs = Math.round(protein / 6);
   const dal = Math.round(protein / 9);
   return (
@@ -37,17 +37,17 @@ function ProteinMeter({ protein }: { protein: number }) {
       <p className="pm-eq">
         {protein === 0
           ? "0g so far. The Chief is disappointed."
-          : <>That&apos;s <strong>{days} days</strong> of +8g a day. About as much protein as <strong>{eggs} eggs</strong> or <strong>{dal} bowls of dal</strong>.</>}
+          : <>That&apos;s <strong>{days} days</strong> of +{MIX_SERVING_PROTEIN}g a day. About as much protein as <strong>{eggs} eggs</strong> or <strong>{dal} bowls of dal</strong>.</>}
       </p>
     </div>
   );
 }
 
-/** Turns the stash into meals: servings per flavour, shown as that flavour's signature recipe. */
+/** Turns the stash into meals: pouches per flavour, shown as that flavour's signature recipe. */
 function StashMakes({ lines }: { lines: CartLine[] }) {
   const rows = lines.map((l) => {
-    const perPouch = l.protein ?? 40;
-    const servings = (perPouch / MIX_SERVING_PROTEIN) * l.qty;
+    const perBox = l.protein ?? 45;
+    const servings = (perBox / MIX_SERVING_PROTEIN) * l.qty;
     const r = signatureRecipe(l.handle);
     return { l, servings, r };
   }).filter((x) => x.r);
@@ -77,24 +77,27 @@ export default function CartDrawer() {
         <div className="drawer-head"><h2>Your stash</h2><button onClick={() => setOpen(false)} aria-label="Close cart">✕</button></div>
         <ProteinMeter protein={protein} />
         {lines.length === 0 ? (
-          <p className="empty">Nothing here yet. Add a pouch and watch the number climb.</p>
+          <p className="empty">Nothing here yet. Add a box and watch the number climb.</p>
         ) : (
           <ul>
-            {lines.map((l) => (
-              <li key={l.handle}>
-                <span className="thumb"><Image src={l.image} alt="" fill sizes="72px" style={{ objectFit: "cover", objectPosition: l.pos }} /></span>
-                <div>
-                  <strong>{l.name}</strong>
-                  <span>{formatPrice(l.price)} · {(l.protein ?? 40) / MIX_SERVING_PROTEIN} servings × {MIX_SERVING_PROTEIN}g = {l.protein ?? 40}g protein</span>
-                  <span className="li-total">{l.qty} {l.qty === 1 ? "pouch" : "pouches"} = {(l.protein ?? 40) * l.qty}g protein</span>
-                  <div className="qty">
-                    <button onClick={() => setQty(l.handle, l.qty - 1)} aria-label="Less">−</button><b>{l.qty}</b>
-                    <button onClick={() => setQty(l.handle, l.qty + 1)} aria-label="More">+</button>
+            {lines.map((l) => {
+              const pouchCount = Math.round((l.protein ?? 45) / MIX_SERVING_PROTEIN);
+              return (
+                <li key={l.handle}>
+                  <span className="thumb"><Image src={l.image} alt="" fill sizes="72px" style={{ objectFit: "cover", objectPosition: l.pos }} /></span>
+                  <div>
+                    <strong>{l.name}</strong>
+                    <span>{formatPrice(l.price)} · Box of {pouchCount} pouches = {pouchCount * MIX_SERVING_PROTEIN}g protein</span>
+                    <span className="li-total">{l.qty} {l.qty === 1 ? "box" : "boxes"} = {(l.protein ?? 45) * l.qty}g protein</span>
+                    <div className="qty">
+                      <button onClick={() => setQty(l.handle, l.qty - 1)} aria-label="Less">−</button><b>{l.qty}</b>
+                      <button onClick={() => setQty(l.handle, l.qty + 1)} aria-label="More">+</button>
+                    </div>
                   </div>
-                </div>
-                <em>{formatPrice(l.price * l.qty)}</em>
-              </li>
-            ))}
+                  <em>{formatPrice(l.price * l.qty)}</em>
+                </li>
+              );
+            })}
           </ul>
         )}
         <StashMakes lines={lines} />

@@ -3,7 +3,7 @@ import { useRef } from "react";
 import { gsap } from "@/lib/gsap";
 import { spice } from "@/lib/trail";
 import { useCart } from "@/lib/cart";
-import { proteinPerPouch, type Product } from "@/lib/products";
+import { totalProtein, type Product } from "@/lib/products";
 
 const shade = (hex: string, amt: number) => {
   const n = parseInt(hex.slice(1), 16);
@@ -27,7 +27,7 @@ function pouchSvg(p: Product) {
   <path d="M3.2 22 H60.8" stroke="#000" stroke-opacity=".3" stroke-width="1"/><path d="M3.3 23.4 H60.7" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
   <text x="32" y="45" text-anchor="middle" font-size="13" fill="${nameFill}" style="font-family:var(--head);text-transform:uppercase;letter-spacing:.5px">${p.name}</text>
   <rect x="9" y="52" width="46" height="24" rx="4" fill="#F6EDE0"/>
-  <text x="32" y="69" text-anchor="middle" font-size="15" fill="#C4251A" style="font-family:var(--head)">8g</text>
+  <text x="32" y="69" text-anchor="middle" font-size="15" fill="#C4251A" style="font-family:var(--head)">9g</text>
   <path d="M5 8 H59 Q62 9 61.5 14 L59.5 82 Q59 90 52 91 H12 Q5 90 4.5 82 L2.5 14 Q2 9 5 8Z" fill="none" stroke="#000" stroke-opacity=".25"/>
   <path d="M10 14 Q8 52 12 86" stroke="url(#${id}g)" stroke-width="5" fill="none" opacity=".7"/>
   <path d="M5 8 H59" stroke="#fff" stroke-opacity=".5" stroke-width=".8"/>
@@ -42,7 +42,7 @@ export default function AddToCart({ p, label = "Add to stash", className = "btn"
 
   const onClick = () => {
     const cart = document.querySelector<HTMLElement>(".cart-btn");
-    add({ handle: p.handle, variantId: p.variantId, name: p.name, price: p.price, image: p.photo.src, pos: p.photo.pos, protein: proteinPerPouch(p) }, false);
+    add({ handle: p.handle, variantId: p.variantId, name: p.name, price: p.price, image: p.photo.src, pos: p.photo.pos, protein: totalProtein(p) }, false);
     if (!cart || window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setOpen(true); return; }
 
     const a = btn.current!.getBoundingClientRect(), b = cart.getBoundingClientRect();
@@ -81,7 +81,7 @@ export default function AddToCart({ p, label = "Add to stash", className = "btn"
         gsap.fromTo(cart, { scale: 1 }, { scale: 1.16, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out" });
         gsap.fromTo(cart.querySelector("span"), { scale: 1.9, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.7, ease: "elastic.out(1,0.4)" });
         const pop = document.createElement("div");
-        pop.className = "protein-pop"; pop.textContent = `+${proteinPerPouch(p)}g protein`;
+        pop.className = "protein-pop"; pop.textContent = `+${totalProtein(p)}g protein`;
         Object.assign(pop.style, { left: `${b.left + b.width / 2}px`, top: `${b.bottom + 8}px`, background: p.color, color: p.ink });
         document.body.appendChild(pop);
         gsap.timeline({ onComplete: () => pop.remove() })

@@ -8,7 +8,7 @@ export type Recipe = {
 const T = { pouch: "/v3/tandoori-hero.webp", tint: "#F3DED4", deep: "#8E1F16" };
 const P = { pouch: "/v3/peri-hero.webp", tint: "#F8E3D3", deep: "#B23E10" };
 const C = { pouch: "/v3/cheese-hero.webp", tint: "#F9EFCC", deep: "#8A5E00" };
-export const MIX_SERVING_PROTEIN = 8; // 8g protein per 10g serving
+export const MIX_SERVING_PROTEIN = 9; // 9g protein per 25g standee pouch
 
 // Protein figures are approximate, per serving, from standard nutrition values.
 export const RECIPES: Recipe[] = [

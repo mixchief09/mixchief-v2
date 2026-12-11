@@ -123,7 +123,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const count = lines.reduce((a, l) => a + l.qty, 0);
   const total = lines.reduce((a, l) => a + l.qty * l.price, 0);
-  const protein = lines.reduce((a, l) => a + l.qty * (l.protein ?? 40), 0);
+  const protein = lines.reduce((a, l) => a + l.qty * (l.protein ?? 45), 0);
   return (
     <CartCtx.Provider value={{ lines, open, setOpen, add, setQty, count, total, protein, checkoutUrl }}>
       {children}
